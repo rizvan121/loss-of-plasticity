@@ -1,0 +1,9 @@
+backprop_seed0,10.6 min
+cbp_seed0,13.9 min
+cbp_random_seed0,13.9 min
+backprop_seed1,10.5 min
+cbp_seed1,13.7 min
+cbp_random_seed1,13.8 min
+backprop_seed2,10.5 min
+cbp_seed2,13.9 min
+cbp_random_seed2,13.9 min
