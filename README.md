@@ -32,12 +32,13 @@ Online accuracy, mean of the last 50 tasks (± standard deviation over 3 seeds):
 |---|---|
 | `plasticity_experiments.ipynb` | all the code, with its outputs |
 | `results/{method}_seed{0,1,2}.csv` | accuracy on each task, 9 final runs |
-| `results/diag_{method}_seed0.csv` | accuracy, dead units and average weight size, 3 diagnostic runs |
+| `results/diag_{method}_seed{0,1,2}.csv` | accuracy, dead units and average weight size, 9 diagnostic runs |
 | `results/times.txt` | duration of each final run |
 | `results/figure1_cbp_diagram.png` | Figure 1 of the report (cell 17) |
 | `results/lr001.png`, `results/lr01.png` | Figure 2 (cell 9, with `lr_deyeri = 0.01` and `0.1`) |
 | `results/main_result.png` | Figure 3 (cell 13) |
-| `results/diagnostics.png` | Figure 4 (cell 16) |
+| `results/diagnostics_3seeds.png` | Figure 4 (cell 19) |
+| `results/diagnostics.png` | earlier version of Figure 4 with seed 0 only (cell 16), not used in the report |
 
 ## Environment
 
@@ -59,9 +60,9 @@ The notebook was run on Google Colab. Nothing has to be installed: PyTorch, torc
    ```python
    QOVLUQ = "/content/loss-of-plasticity/results"
    ```
-4. Run cell 13 (main plot and the table above), then cell 16 (diagnostics plot). Cell 17 draws the diagram and needs no data.
+4. Run cell 13 (main plot and the table above), then change `QOVLUQ` in cell 19 in the same way and run it (diagnostics plot, Figure 4). Cell 17 draws the diagram and needs no data.
 
-### Option B: run everything again (about 3 hours on a Colab GPU)
+### Option B: run everything again (about 4 hours on a Colab GPU)
 
 1. Open the notebook in Colab and choose *Runtime > Change runtime type > GPU*.
 2. Run the cells from top to bottom. Cell 12 asks for permission to use Google Drive, because the results are saved in `MyDrive/plasticity_results`.
@@ -77,7 +78,11 @@ The notebook was run on Google Colab. Nothing has to be installed: PyTorch, torc
 | 12 | **final runs**: 3 methods x 3 seeds | about 115 minutes |
 | 13 | main plot | instant |
 | 15 | diagnostic runs, seed 0 | about 40 minutes |
-| 16-17 | diagnostics plot and diagram | instant |
+| 16 | diagnostics plot, seed 0 only | instant |
+| 17 | diagram (Figure 1) | instant |
+| 18 | diagnostic runs, seeds 1 and 2 | about 80 minutes |
+| 19 | diagnostics plot, 3 seeds (Figure 4) | instant |
+| 20 | dead units and weight size before training | instant |
 
 If Colab disconnects, run the notebook again: runs whose CSV file already exists are skipped, and only the unfinished run starts from the beginning.
 
